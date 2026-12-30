@@ -8,8 +8,6 @@ on:
   push:
     paths:
       - .github/workflows/koi.yml
-      - scripts/koi-swim.js
-      - assets/**
 
 permissions:
   contents: write
@@ -21,19 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # A wide pond, so the koi swims the full width of the README.
       - uses: yalongwastaken/git-koi@v1
         with:
           body: white
+          size: 1024x256
+          scale: 1
           output-dir: koi
-      # Puts the day's koi on a figure-8 over the intro (koi/intro-light.svg, koi/intro-dark.svg).
-      - name: Draw the koi swimming over the intro
-        run: |
-          npm install --no-save --no-package-lock --ignore-scripts omggif@1.0.10 pngjs@7.0.0
-          node scripts/koi-swim.js koi/koi.gif koi
       - name: Commit the koi if it changed
         shell: bash
         run: |
-          git add koi/koi.gif koi/intro-light.svg koi/intro-dark.svg
+          git add koi/koi.gif
           if git diff --cached --quiet; then
             echo "The koi is unchanged; nothing to commit."
             exit 0
