@@ -23,8 +23,8 @@ jobs:
       - uses: yalongwastaken/git-koi@v1
         with:
           body: white
-          size: 360x430
-          scale: 1
+          size: 256x306
+          scale: 2
           output-dir: koi
       # git-koi hovers the koi in place after quiet weeks and on a week's first active
       # day. Counting the last day's activity one day earlier (at least 1) avoids both,
@@ -40,12 +40,13 @@ jobs:
               | .[-2].contribution_count |= ([. + $last, 1] | max)
               | .[-1].contribution_count = 0)
           ' > "$RUNNER_TEMP/swimming.json"
-          git-koi render "$RUNNER_TEMP/swimming.json" --output-dir koi --body white --size 360x430 --scale 1
+          git-koi render "$RUNNER_TEMP/swimming.json" --output-dir koi --body white --size 256x306 --scale 2
+          mv koi/koi.gif koi/swim.gif
           cat koi/koi-line.txt
       - name: Commit the koi if it changed
         shell: bash
         run: |
-          git add koi/koi.gif
+          git add koi/swim.gif
           if git diff --cached --quiet; then
             echo "The koi is unchanged; nothing to commit."
             exit 0
