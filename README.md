@@ -1,6 +1,6 @@
 # Hi, I'm Pavi <img src="https://raw.githubusercontent.com/czhu1217/czhu1217/main/wave.gif" width="30" alt="Waving hand" />
 
-<img align="right" src="koi/koi.gif" width="42%" alt="A pixel-art koi swimming around, drawn from my GitHub activity" />
+<img align="right" src="koi/swim.gif" width="42%" alt="A pixel-art koi swimming around, drawn from my GitHub activity" />
 
 ## About me
 
